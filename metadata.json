@@ -1,0 +1,6 @@
+{
+  "name": "PhysioCare Management System",
+  "description": "ফিজিওথেরাপি সেন্টারের রোগী, সেশন, বিল, বকেয়া, প্রেসক্রিপশন ও রিপোর্ট ব্যবস্থাপনা করুন এক জায়গায়। Built by Gazi Holding Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
