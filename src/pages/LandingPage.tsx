@@ -37,7 +37,6 @@ import {
   PRICING_TIERS,
   PRIVACY_PDF,
   REGISTER_URL,
-  ROLE_CARDS,
   SCREENSHOTS,
   ScreenshotItem,
   SUBSCRIPTION_URL,
@@ -56,7 +55,7 @@ const BAR_DATA: Array<{ bn: string; en: string; height: number; highlight?: bool
 ];
 
 export const LandingPage: React.FC = () => {
-  const [lang, setLang] = useState<Lang>('bn');
+  const [lang, setLang] = useState<Lang>('en');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>('12m');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -701,40 +700,14 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* =================================================================
-            6. TEAM ROLES WITH TIME TAGS
+            6. MULTI-CENTER CALLOUT QUOTE
            ================================================================= */}
-        <section id="roles" className="py-16 sm:py-20">
+        <section className="pb-4">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D6FE8]">
-                {lang === 'bn' ? 'কারা ব্যবহার করবেন' : 'Who it’s for'}
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2A4A]">
-                {lang === 'bn' ? 'আপনার সেন্টারের টিমের জন্য' : 'For your whole clinic team'}
-              </h2>
-              <p className="text-sm sm:text-base text-[#64748B]">
-                {lang === 'bn'
-                  ? 'সেন্টারের দৈনন্দিন কাজে যাঁরা যুক্ত, তাঁদের কাজ ও সময় অনুযায়ী ব্যবহার করার জন্য।'
-                  : 'Designed around the daily routine and permissions of every role in your clinic.'}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {ROLE_CARDS.map((card) => (
-                <article key={card.role.en} className="pcms-glossy-card rounded-3xl p-6 space-y-3">
-                  <div className="text-xs font-extrabold text-[#1D6FE8] uppercase tracking-wide">
-                    {t(card.time)}
-                  </div>
-                  <h3 className="text-lg font-extrabold text-[#0F2A4A]">{t(card.role)}</h3>
-                  <p className="text-sm text-[#64748B] leading-relaxed">{t(card.desc)}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-6 rounded-2xl bg-[#EAF3FC] border border-[#D4E6FA] px-6 py-4 text-center text-sm font-semibold text-[#0F2A4A]">
+            <div className="rounded-2xl bg-[#EAF3FC] border border-[#D4E6FA] px-6 py-4 text-center text-sm font-semibold text-[#0F2A4A]">
               {lang === 'bn'
-                ? 'একাধিক ফিজিওথেরাপি সেন্টার পরিচালনা করেন? আপনার একাধিক সেন্টারের ব্যবস্থাপনা নিয়ে আমাদের সঙ্গে কথা বলুন।'
-                : 'Managing more than one physiotherapy center? Talk to us about managing multiple centers.'}
+                ? '“একাধিক ফিজিওথেরাপি সেন্টার পরিচালনা করেন? আপনার একাধিক সেন্টারের পরিচালনা নিয়ে আমাদের সাথে কথা বলুন”'
+                : '“Managing more than one physiotherapy center? Talk to us about managing multiple centers.”'}
             </div>
           </div>
         </section>
@@ -1099,48 +1072,10 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* =================================================================
-            11. UPCOMING PROJECT + GRADIENT CTA BANNER
+            11. GRADIENT CTA BANNER
            ================================================================= */}
         <section className="py-12 sm:py-16">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-            {/* Split Upcoming Project */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5 space-y-2.5">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D6FE8]">
-                  {lang === 'bn' ? 'আগামী দিনের পরিকল্পনা' : 'What’s coming next'}
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2A4A]">
-                  {lang === 'bn' ? 'আমাদের আসন্ন প্রজেক্ট' : 'Our upcoming project'}
-                </h2>
-                <p className="text-sm sm:text-base text-[#64748B]">
-                  {lang === 'bn'
-                    ? 'ফিজিওথেরাপি খাতের আরও কিছু প্রয়োজনীয় ডিজিটাল সমাধান নিয়ে কাজ করার পরিকল্পনা রয়েছে।'
-                    : 'We’re planning more digital solutions for the physiotherapy sector.'}
-                </p>
-              </div>
-
-              <div className="lg:col-span-7">
-                <article className="rounded-3xl bg-[#0F2A4A] text-white p-7 sm:p-8 shadow-[0_18px_42px_rgba(15,42,74,0.16)] flex items-start gap-5">
-                  <div className="w-14 h-14 rounded-2xl bg-white/10 text-[#B8EEFF] grid place-items-center shrink-0">
-                    <BookOpen className="w-7 h-7" />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-xs font-bold text-[#06B6D4]">
-                      {lang === 'bn' ? 'শীঘ্রই আসছে' : 'Coming soon'}
-                    </div>
-                    <h3 className="text-xl font-extrabold text-white">
-                      Physiotherapy Student Management System
-                    </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">
-                      {lang === 'bn'
-                        ? 'ফিজিওথেরাপি শিক্ষার্থী, শিক্ষা প্রতিষ্ঠান ও একাডেমিক কার্যক্রম ব্যবস্থাপনার জন্য একটি সম্ভাব্য ডিজিটাল প্ল্যাটফর্ম।'
-                        : 'A planned digital platform for managing physiotherapy students, educational institutions and academic activities.'}
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </div>
-
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Cyan-to-Royal-Blue Gradient CTA Banner */}
             <div className="rounded-3xl bg-gradient-to-r from-[#06B6D4] via-[#1D6FE8] to-[#0F2A4A] p-8 sm:p-11 shadow-[0_18px_46px_rgba(29,111,232,0.22)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-white">
               <div className="space-y-2 max-w-xl">

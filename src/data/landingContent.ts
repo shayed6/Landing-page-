@@ -15,7 +15,6 @@ export const PRIVACY_PDF = '/assets/aistudio/privacy_update_8e53cb06.pdf';
 export const NAV_LINKS: Array<{ href: string; label: BiText }> = [
   { href: '#features', label: { bn: 'সুবিধা', en: 'Features' } },
   { href: '#how-it-works', label: { bn: 'শুরু করুন', en: 'Get Started' } },
-  { href: '#roles', label: { bn: 'ভূমিকা', en: 'Roles' } },
   { href: '#pricing', label: { bn: 'মূল্য', en: 'Pricing' } },
   { href: '#faq', label: { bn: 'প্রশ্নোত্তর', en: 'FAQ' } },
 ];
