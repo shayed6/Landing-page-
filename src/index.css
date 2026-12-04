@@ -1,16 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --pcms-navy: #0F2A4A;
   --pcms-royal: #1D6FE8;
-  --pcms-cyan: #06B6D4;
-  --pcms-teal: #19B7A5;
   --pcms-bg: #F6FAFF;
-  --pcms-secondary: #EAF3FC;
-  --pcms-surface: #FFFFFF;
   --pcms-text: #172B45;
-  --pcms-muted: #64748B;
-  --pcms-border: #DFEAF7;
 }
 
 @layer base {
@@ -80,13 +73,116 @@
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
-/* Static ambient glow (no animation) */
+/* Static ambient glow */
 .pcms-ambient-cyan {
   background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0) 70%);
 }
 
 .pcms-ambient-blue {
   background: radial-gradient(circle, rgba(29, 111, 232, 0.14) 0%, rgba(29, 111, 232, 0) 70%);
+}
+
+/* Noticeable smooth header/hero background image animation */
+@keyframes pcms-float-zoom {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0) rotate(0deg);
+    filter: brightness(1) saturate(1.06);
+  }
+  35% {
+    transform: scale(1.13) translate3d(-2.5%, -2%, 0) rotate(-0.8deg);
+    filter: brightness(1.06) saturate(1.14);
+  }
+  70% {
+    transform: scale(1.09) translate3d(2.2%, -1.2%, 0) rotate(0.7deg);
+    filter: brightness(1.03) saturate(1.1);
+  }
+  100% {
+    transform: scale(1.15) translate3d(-1.5%, 1.8%, 0) rotate(-0.4deg);
+    filter: brightness(1.07) saturate(1.16);
+  }
+}
+
+@keyframes pcms-light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.pcms-hero-bg-motion {
+  animation: pcms-float-zoom 9s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+
+.pcms-hero-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(184, 238, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: pcms-light-sweep 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.pcms-hero-overlay-x {
+  background: linear-gradient(
+    90deg,
+    rgba(246, 250, 255, 0.76) 0%,
+    rgba(246, 250, 255, 0.42) 48%,
+    rgba(246, 250, 255, 0.14) 100%
+  );
+}
+
+.pcms-hero-overlay-y {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 250, 255, 0.14) 0%,
+    rgba(246, 250, 255, 0.02) 64%,
+    #f6faff 100%
+  );
+}
+
+/* Crisp glossy dashboard mockup frame & inner cards */
+.pcms-dash-shell {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(235, 245, 255, 0.92) 52%,
+    rgba(248, 252, 255, 0.97) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 24px 52px rgba(15, 42, 74, 0.14),
+    0 6px 18px rgba(29, 111, 232, 0.09),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(205, 226, 248, 0.8);
+}
+
+.pcms-dash-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(255, 255, 255, 0.93) 100%
+  );
+  border: 1px solid rgba(226, 238, 252, 0.95);
+  box-shadow:
+    0 8px 22px rgba(15, 42, 74, 0.06),
+    0 2px 6px rgba(29, 111, 232, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

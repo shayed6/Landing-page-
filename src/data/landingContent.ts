@@ -165,37 +165,6 @@ export const ONBOARDING_STEPS: Array<{ num: string; title: BiText; desc: BiText 
   },
 ];
 
-export const ROLE_CARDS: Array<{
-  time: BiText;
-  role: BiText;
-  desc: BiText;
-}> = [
-  {
-    time: { bn: 'সকাল', en: 'Morning' },
-    role: { bn: 'Receptionist', en: 'Receptionist' },
-    desc: {
-      bn: 'নতুন রোগী নিবন্ধন করেন, দিনের অ্যাপয়েন্টমেন্ট সাজান, আর সেশন শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত করেন।',
-      en: 'Registers new patients, arranges the day’s appointments, and marks sessions complete when they finish.',
-    },
-  },
-  {
-    time: { bn: 'দুপুর', en: 'Afternoon' },
-    role: { bn: 'Doctor / Therapist', en: 'Doctor / Therapist' },
-    desc: {
-      bn: 'নিজের সময়সূচি দেখেন, রোগীর আগের সেশন ও অগ্রগতি জানেন, এবং অনুমতি থাকলে প্রেসক্রিপশন লিখে ছাপান।',
-      en: 'Checks their own schedule, reviews the patient’s earlier sessions and progress, and prints a prescription if permitted.',
-    },
-  },
-  {
-    time: { bn: 'রাত', en: 'Evening' },
-    role: { bn: 'সেন্টার Owner', en: 'Center Owner' },
-    desc: {
-      bn: 'দিনের আয়, ব্যয়, বকেয়া ও রোগী সংখ্যা এক জায়গায় দেখেন, আর মাসের রিপোর্ট PDF হিসেবে নামান।',
-      en: 'Sees the day’s income, expenses, dues and patient count in one place, and downloads monthly reports as PDF.',
-    },
-  },
-];
-
 export interface ScreenshotItem {
   src: string;
   title: BiText;

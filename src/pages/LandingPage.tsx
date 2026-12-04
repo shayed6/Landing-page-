@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Activity,
+  AlertCircle,
   ArrowRight,
   BookOpen,
   Building2,
@@ -272,17 +274,21 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             2. HERO SECTION (2-Column + Static Dashboard Mockup + Bottom Strip)
            ================================================================= */}
-        <section className="relative overflow-hidden pt-10 sm:pt-14 pb-14">
-          {/* Subtle square grid & static radial ambient glows */}
-          <div className="absolute inset-0 pcms-hero-grid pointer-events-none" aria-hidden="true" />
-          <div
-            className="absolute -top-24 right-[-6%] w-[440px] h-[440px] rounded-full pcms-ambient-cyan blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute bottom-[-80px] left-[-6%] w-[380px] h-[380px] rounded-full pcms-ambient-blue blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
+        <section className="relative overflow-hidden -mt-[68px] pt-[98px] sm:pt-[116px] pb-14">
+          {/* Animated crystal-clear anatomy image behind top header & hero */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <img
+              src="/assets/aistudio/gen_3799b52386_1f3a5103fec8d4a0_e361e019.png"
+              alt=""
+              className="w-full h-full object-cover object-[58%_22%] opacity-70 sm:opacity-75 contrast-[1.06] saturate-[1.08] pcms-hero-bg-motion select-none"
+            />
+            <div className="absolute inset-y-0 -left-1/3 w-1/2 pcms-hero-shimmer" />
+            <div className="absolute inset-0 pcms-hero-overlay-x" />
+            <div className="absolute inset-0 pcms-hero-overlay-y" />
+          </div>
+
+          {/* Subtle square grid */}
+          <div className="absolute inset-0 pcms-hero-grid pointer-events-none opacity-45" aria-hidden="true" />
 
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -380,11 +386,11 @@ export const LandingPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Column: Clean Static Dashboard UI Mockup */}
+              {/* Right Column: Glossy Frosted Dashboard UI Mockup */}
               <div className="lg:col-span-6 relative">
                 <div className="relative lg:px-5 lg:py-4">
                   {/* Top-right corner glassmorphic mini-card */}
-                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-top-2 lg:right-0 z-10 mb-3 lg:mb-0">
+                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-top-2 lg:right-0 z-20 mb-3 lg:mb-0">
                     <span className="w-8 h-8 rounded-xl bg-[#EAF3FC] text-[#1D6FE8] grid place-items-center shrink-0">
                       <Calendar className="w-4 h-4" />
                     </span>
@@ -398,121 +404,151 @@ export const LandingPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Main White Dashboard Card */}
-                  <div className="rounded-3xl bg-white border border-[#DFEAF7] shadow-[0_22px_54px_rgba(15,42,74,0.1)] overflow-hidden">
-                    {/* Browser Chrome Header */}
-                    <div className="px-5 py-3 bg-[#F8FBFF] border-b border-[#EAF1FA] flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5" aria-hidden="true">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FCA5A5]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FCD34D]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#6EE7B7]" />
-                      </div>
-                      <span className="text-[11px] font-bold text-[#64748B]">
-                        {lang === 'bn'
-                          ? 'ডেমো ড্যাশবোর্ড · নমুনা তথ্য'
-                          : 'Illustrative Preview · Sample Data'}
-                      </span>
-                    </div>
+                  {/* Subtle Stacked Rim */}
+                  <div className="relative pb-2.5">
+                    <div
+                      className="absolute inset-x-3 bottom-0 top-6 rounded-[28px] bg-white/80 border border-white/95 shadow-[0_18px_40px_rgba(15,42,74,0.08)] pointer-events-none"
+                      aria-hidden="true"
+                    />
 
-                    <div className="p-5 sm:p-6 space-y-4">
-                      {/* 2 Top KPIs */}
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="p-3.5 rounded-2xl bg-[#F6FAFF] border border-[#E6EFFA]">
-                          <div className="text-xs font-semibold text-[#64748B]">
-                            {lang === 'bn' ? 'আজকের অ্যাপয়েন্টমেন্ট' : 'Today’s Appointments'}
-                          </div>
-                          <div className="text-xl sm:text-2xl font-extrabold text-[#0F2A4A] tabular-nums mt-1">
-                            {lang === 'bn' ? '২৮টি' : '28'}
-                          </div>
-                          <div className="text-[11px] font-bold text-[#1D6FE8] mt-0.5">
-                            {lang === 'bn' ? 'নির্ধারিত সেশন' : 'Scheduled'}
-                          </div>
-                        </div>
-
-                        <div className="p-3.5 rounded-2xl bg-[#F6FAFF] border border-[#E6EFFA]">
-                          <div className="text-xs font-semibold text-[#64748B]">
-                            {lang === 'bn' ? 'মোট রোগী' : 'Total Patients'}
-                          </div>
-                          <div className="text-xl sm:text-2xl font-extrabold text-[#0F2A4A] tabular-nums mt-1">
-                            {lang === 'bn' ? '১,২৪৮' : '1,248'}
-                          </div>
-                          <div className="text-[11px] font-bold text-[#19B7A5] mt-0.5">
-                            {lang === 'bn' ? 'সক্রিয় প্রোফাইল (নমুনা)' : 'Active profiles (sample)'}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Session Progress Bar */}
-                      <div className="p-3.5 rounded-2xl bg-[#F8FBFF] border border-[#E6EFFA]">
-                        <div className="flex items-center justify-between text-xs font-bold mb-2">
-                          <span className="text-[#0F2A4A]">
-                            {lang === 'bn' ? 'আজকের সেশন অগ্রগতি' : 'Daily Session Progress'}
+                    {/* Main Glossy Dashboard Shell */}
+                    <div className="relative pcms-dash-shell rounded-[28px] overflow-hidden">
+                      {/* Glossy Top App Header */}
+                      <div className="px-5 py-3.5 bg-white/95 border-b border-[#E5EFFB] flex items-center justify-between gap-3 shadow-[0_4px_14px_rgba(15,42,74,0.04)]">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#38BDF8] via-[#1D8CF8] to-[#1D6FE8] text-white grid place-items-center shrink-0 shadow-[0_8px_18px_rgba(29,111,232,0.32),inset_0_1px_0_rgba(255,255,255,0.45)]">
+                            <Activity className="w-5 h-5" />
                           </span>
-                          <span className="text-[#1D6FE8] tabular-nums">
-                            {lang === 'bn' ? '১৯ / ২৪ (৭৯%)' : '19 / 24 (79%)'}
-                          </span>
-                        </div>
-                        <div className="h-2 rounded-full bg-[#E2ECF7] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#06B6D4] to-[#1D6FE8]"
-                            style={{ width: '79%' }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* 7-Day Revenue Bar Chart */}
-                      <div className="p-4 rounded-2xl bg-[#F8FBFF] border border-[#E6EFFA]">
-                        <div className="flex items-baseline justify-between mb-3">
-                          <span className="text-xs font-bold text-[#0F2A4A]">
-                            {lang === 'bn'
-                              ? '৭ দিনের আয়ের সারসংক্ষেপ (নমুনা)'
-                              : '7-Day Revenue Overview (Sample)'}
-                          </span>
-                          <span className="text-sm font-extrabold text-[#1D6FE8] tabular-nums">
-                            {lang === 'bn' ? '৳ ৪২,৫০০' : '৳ 42,500'}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-7 items-end gap-2 h-20 pt-1">
-                          {BAR_DATA.map((bar) => (
-                            <div
-                              key={bar.en}
-                              className="flex flex-col items-center justify-end gap-1.5 h-full"
-                            >
-                              <div
-                                className={`w-full max-w-[22px] rounded-t-md ${
-                                  bar.highlight
-                                    ? 'bg-gradient-to-t from-[#1D6FE8] to-[#06B6D4]'
-                                    : 'bg-[#C9DEF7]'
-                                }`}
-                                style={{ height: `${bar.height}%` }}
-                              />
-                              <span className="text-[10px] font-semibold text-[#64748B]">
-                                {lang === 'bn' ? bar.bn : bar.en}
-                              </span>
+                          <div className="leading-tight truncate">
+                            <div className="text-sm font-extrabold text-[#0F2A4A] tracking-tight">
+                              PhysioCare
                             </div>
-                          ))}
+                            <div className="text-[11px] font-semibold text-[#1D6FE8] truncate">
+                              {lang === 'bn' ? 'ফিজিওথেরাপি সফটওয়্যার' : 'Physiotherapy Software'}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                          <span className="w-2 h-2 rounded-full bg-[#CBD8E6]" />
+                          <span className="w-2 h-2 rounded-full bg-[#CBD8E6]" />
+                          <span className="w-2 h-2 rounded-full bg-[#6EE7B7]" />
                         </div>
                       </div>
 
-                      {/* Dark Navy Due Alert Bar */}
-                      <div className="px-4 py-3 rounded-2xl bg-[#0F2A4A] text-white flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-7 h-7 rounded-lg bg-white/10 text-[#06B6D4] grid place-items-center shrink-0">
-                            <Wallet className="w-4 h-4" />
-                          </span>
-                          <span className="text-xs font-semibold text-slate-200 truncate">
-                            {lang === 'bn' ? 'আজকের সংগ্রহ ও বকেয়া' : 'Today’s Collection & Dues'}
+                      <div className="p-4 sm:p-5 space-y-3.5">
+                        {/* Preview Header + Scheduled Pill */}
+                        <div className="flex items-center justify-between gap-3 px-1">
+                          <div>
+                            <div className="text-[11px] font-semibold text-[#64748B]">
+                              {lang === 'bn'
+                                ? 'ডেমো ড্যাশবোর্ড · নমুনা তথ্য'
+                                : 'Illustrative Preview · Sample Data'}
+                            </div>
+                            <div className="text-sm sm:text-base font-extrabold text-[#0F2A4A]">
+                              {lang === 'bn' ? 'আজকের অ্যাপয়েন্টমেন্ট' : 'Today’s Appointments'}
+                            </div>
+                          </div>
+                          <span className="px-3 py-1 rounded-full bg-[#DCEBFF] border border-white text-xs font-bold text-[#1D6FE8] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] tabular-nums shrink-0">
+                            {lang === 'bn' ? '২৮টি নির্ধারিত' : '28 Scheduled'}
                           </span>
                         </div>
-                        <span className="text-xs sm:text-sm font-extrabold text-[#B8EEFF] tabular-nums shrink-0">
-                          {lang === 'bn' ? '৳ ৭,৮০০ · বকেয়া ৩' : '৳ 7,800 · 3 dues'}
-                        </span>
+
+                        {/* 2 Glossy White KPI Cards */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="pcms-dash-glass rounded-2xl p-3.5 sm:p-4">
+                            <div className="text-xs font-semibold text-[#64748B]">
+                              {lang === 'bn' ? 'মোট রোগী' : 'Total Patients'}
+                            </div>
+                            <div className="text-xl sm:text-2xl font-extrabold text-[#0F2A4A] tabular-nums mt-1">
+                              {lang === 'bn' ? '১,২৪৮' : '1,248'}
+                            </div>
+                            <div className="text-[11px] font-semibold text-[#64748B] mt-1">
+                              {lang === 'bn' ? 'সক্রিয় প্রোফাইল (নমুনা)' : 'Active profiles (sample)'}
+                            </div>
+                          </div>
+
+                          <div className="pcms-dash-glass rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between">
+                            <div>
+                              <div className="text-xs font-semibold text-[#64748B]">
+                                {lang === 'bn' ? 'সম্পন্ন সেশন' : 'Completed Sessions'}
+                              </div>
+                              <div className="mt-1 flex items-baseline gap-1 tabular-nums">
+                                <span className="text-xl sm:text-2xl font-extrabold text-[#0F2A4A]">
+                                  {lang === 'bn' ? '১৯' : '19'}
+                                </span>
+                                <span className="text-xs font-bold text-[#64748B]">
+                                  {lang === 'bn' ? '/ ২৪' : '/ 24'}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="mt-2.5 h-2 rounded-full bg-[#E3EDF9] overflow-hidden">
+                              <div className="h-full w-[79%] rounded-full bg-gradient-to-r from-[#06B6D4] via-[#1D8CF8] to-[#1D6FE8]" />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Glossy White Revenue Chart Card */}
+                        <div className="pcms-dash-glass rounded-2xl p-4">
+                          <div className="flex items-baseline justify-between gap-2 mb-3">
+                            <span className="text-xs font-semibold text-[#64748B]">
+                              {lang === 'bn'
+                                ? 'আয়ের সারসংক্ষেপ (ডেমো)'
+                                : 'Revenue Overview (Sample)'}
+                            </span>
+                            <span className="text-xs font-extrabold text-[#0F2A4A] tabular-nums">
+                              {lang === 'bn' ? '৳ ৭,৮০০ আজ' : '৳ 7,800 today'}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-7 items-end gap-2 h-24 pt-1">
+                            {BAR_DATA.map((bar) => (
+                              <div
+                                key={bar.en}
+                                className="flex flex-col items-center justify-end gap-1.5 h-full"
+                              >
+                                <div
+                                  className={`w-full max-w-[26px] rounded-lg ${
+                                    bar.highlight
+                                      ? 'bg-gradient-to-b from-[#22D3EE] via-[#1D8CF8] to-[#1652EB] shadow-[0_6px_16px_rgba(29,111,232,0.28)]'
+                                      : 'bg-gradient-to-b from-[#B4CCFB] to-[#8EAFF6]'
+                                  }`}
+                                  style={{ height: `${bar.height}%` }}
+                                />
+                                <span className="text-[10px] font-semibold text-[#64748B]">
+                                  {lang === 'bn' ? bar.bn : bar.en}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="mt-3 pt-2.5 border-t border-[#EAF1FA] flex items-center justify-between text-xs">
+                            <span className="font-medium text-[#64748B]">
+                              {lang === 'bn' ? 'সাপ্তাহিক আয় (নমুনা)' : 'Weekly Revenue (Sample)'}
+                            </span>
+                            <span className="font-extrabold text-[#0F2A4A] tabular-nums">
+                              {lang === 'bn' ? '৳ ৪২,৫০০' : '৳ 42,500'}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Dark Navy Glossy Dues Alert Bar */}
+                        <div className="px-4 py-3 rounded-2xl bg-gradient-to-r from-[#0B1E36] to-[#132E52] text-white flex items-center justify-between gap-3 shadow-[0_10px_24px_rgba(11,30,54,0.22),inset_0_1px_0_rgba(255,255,255,0.12)]">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-6 h-6 rounded-full bg-[#06B6D4] text-[#0B1E36] grid place-items-center shrink-0">
+                              <AlertCircle className="w-3.5 h-3.5" />
+                            </span>
+                            <span className="text-xs font-semibold text-slate-100 truncate">
+                              {lang === 'bn' ? 'বকেয়া রোগী' : 'Patients with Dues'}
+                            </span>
+                          </div>
+                          <span className="text-xs sm:text-sm font-extrabold text-white tabular-nums shrink-0">
+                            {lang === 'bn' ? '৩ জন' : '3 patients'}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Bottom-left corner glassmorphic mini-card */}
-                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-bottom-2 lg:left-0 z-10 mt-3 lg:mt-0">
+                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-bottom-1 lg:left-0 z-20 mt-3 lg:mt-0">
                     <span className="w-8 h-8 rounded-xl bg-[#E6FAF7] text-[#19B7A5] grid place-items-center shrink-0">
                       <Printer className="w-4 h-4" />
                     </span>
@@ -534,7 +570,7 @@ export const LandingPage: React.FC = () => {
               {HERO_BOTTOM_STRIP.map((item) => (
                 <div
                   key={item.label.en}
-                  className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/85 border border-[#DFEAF7] shadow-[0_4px_14px_rgba(15,42,74,0.04)]"
+                  className="pcms-glossy-card flex items-center gap-2.5 px-4 py-3.5 rounded-2xl"
                 >
                   {renderStripIcon(item.icon)}
                   <span className="text-xs sm:text-sm font-bold text-[#0F2A4A]">
@@ -749,12 +785,13 @@ export const LandingPage: React.FC = () => {
                         app.pcsm.workers.dev
                       </span>
                     </div>
-                    <div className="bg-[#F6FAFF]">
+                    <div className="bg-white">
                       <img
                         src={shot.src}
                         alt={t(shot.alt)}
-                        loading="lazy"
-                        className="w-full h-auto block"
+                        loading="eager"
+                        decoding="sync"
+                        className="w-full h-auto block contrast-[1.03]"
                       />
                     </div>
                   </button>
