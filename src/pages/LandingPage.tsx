@@ -139,7 +139,7 @@ export const LandingPage: React.FC = () => {
           1. FLOATING PILL NAVBAR
          =================================================================== */}
       <header className="sticky top-3 z-40 px-3 sm:px-6">
-        <div className="max-w-7xl mx-auto rounded-full bg-white/90 backdrop-blur-md border border-white shadow-[0_8px_30px_rgba(15,42,74,0.06)] px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2.5">
+        <div className="max-w-7xl mx-auto rounded-full bg-white/95 border border-white shadow-[0_8px_30px_rgba(15,42,74,0.06)] px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2.5">
           {/* Brand */}
           <a
             href="#"
@@ -150,6 +150,9 @@ export const LandingPage: React.FC = () => {
               <img
                 src={LOGO_URL}
                 alt="PCMS Logo"
+                width={54}
+                height={36}
+                decoding="async"
                 onError={() => setLogoError(true)}
                 className="h-9 w-auto object-contain rounded-lg"
               />
@@ -275,7 +278,7 @@ export const LandingPage: React.FC = () => {
 
         {/* Mobile / Tablet Nav Dropdown */}
         {mobileMenuOpen && (
-          <div className="xl:hidden max-w-7xl mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#DFEAF7] shadow-xl p-4 flex flex-col gap-1.5">
+          <div className="xl:hidden max-w-7xl mx-auto mt-2 rounded-3xl bg-white/96 border border-[#DFEAF7] shadow-xl p-4 flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -347,6 +350,8 @@ export const LandingPage: React.FC = () => {
             <img
               src="/assets/aistudio/gen_3799b52386_1f3a5103fec8d4a0_e361e019.png"
               alt=""
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover object-[58%_22%] opacity-70 sm:opacity-75 contrast-[1.06] saturate-[1.08] pcms-hero-bg-motion select-none"
             />
             <div className="absolute inset-y-0 -left-1/3 w-1/2 pcms-hero-shimmer" />
@@ -456,8 +461,8 @@ export const LandingPage: React.FC = () => {
               {/* Right Column: Glossy Frosted Dashboard UI Mockup */}
               <div className="lg:col-span-6 relative">
                 <div className="relative lg:px-5 lg:py-4">
-                  {/* Top-right corner glassmorphic mini-card */}
-                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-top-2 lg:right-0 z-20 mb-3 lg:mb-0">
+                  {/* Top-right corner glossy mini-card */}
+                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/96 border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-top-2 lg:right-0 z-20 mb-3 lg:mb-0">
                     <span className="w-8 h-8 rounded-xl bg-[#EAF3FC] text-[#1D6FE8] grid place-items-center shrink-0">
                       <Calendar className="w-4 h-4" />
                     </span>
@@ -614,8 +619,8 @@ export const LandingPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Bottom-left corner glassmorphic mini-card */}
-                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-bottom-1 lg:left-0 z-20 mt-3 lg:mt-0">
+                  {/* Bottom-left corner glossy mini-card */}
+                  <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/96 border border-white shadow-[0_12px_28px_rgba(15,42,74,0.1)] lg:absolute lg:-bottom-1 lg:left-0 z-20 mt-3 lg:mt-0">
                     <span className="w-8 h-8 rounded-xl bg-[#E6FAF7] text-[#19B7A5] grid place-items-center shrink-0">
                       <Printer className="w-4 h-4" />
                     </span>
@@ -652,7 +657,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             3. EVERYDAY CHALLENGES (3-Column Card Grid)
            ================================================================= */}
-        <section className="py-16 sm:py-20">
+        <section className="py-16 sm:py-20 pcms-defer-section">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D6FE8]">
@@ -694,9 +699,9 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             4. FEATURES (01-06 Numbered Cards + 2 Dashed Coming Soon Cards)
            ================================================================= */}
-        <section id="features" className="relative py-16 sm:py-20">
+        <section id="features" className="relative py-16 sm:py-20 pcms-defer-section">
           <div
-            className="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full pcms-ambient-blue blur-3xl pointer-events-none"
+            className="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full pcms-ambient-blue pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
@@ -764,7 +769,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             5. HOW IT WORKS (Large White Glossy Container + 3 Connected Steps)
            ================================================================= */}
-        <section id="how-it-works" className="py-16 sm:py-20">
+        <section id="how-it-works" className="py-16 sm:py-20 pcms-defer-section">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="pcms-glossy-card rounded-3xl p-7 sm:p-10">
               <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
@@ -805,7 +810,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             6. MULTI-CENTER CALLOUT QUOTE
            ================================================================= */}
-        <section className="pb-4">
+        <section className="pb-4 pcms-defer-section">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="rounded-2xl bg-[#EAF3FC] border border-[#D4E6FA] px-6 py-4 text-center text-sm font-semibold text-[#0F2A4A]">
               {lang === 'bn'
@@ -818,7 +823,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             7. SOFTWARE SCREENSHOTS (Interactive Lightbox)
            ================================================================= */}
-        <section className="py-16 sm:py-20">
+        <section className="py-16 sm:py-20 pcms-defer-section">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D6FE8]">
@@ -856,8 +861,8 @@ export const LandingPage: React.FC = () => {
                       <img
                         src={shot.src}
                         alt={t(shot.alt)}
-                        loading="eager"
-                        decoding="sync"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-auto block contrast-[1.03]"
                       />
                     </div>
@@ -874,7 +879,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             8. COMPARISON TABLE (2-Column Rounded Card)
            ================================================================= */}
-        <section className="py-16 sm:py-20">
+        <section className="py-16 sm:py-20 pcms-defer-section">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-xl mx-auto mb-10 space-y-2.5">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D6FE8]">
@@ -932,9 +937,9 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             9. PRICING (4 Duration Pill Tabs + Dark Navy Single & White Group Cards)
            ================================================================= */}
-        <section id="pricing" className="relative py-16 sm:py-20 scroll-mt-24">
+        <section id="pricing" className="relative py-16 sm:py-20 scroll-mt-24 pcms-defer-section">
           <div
-            className="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] rounded-full pcms-ambient-cyan blur-3xl pointer-events-none"
+            className="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] rounded-full pcms-ambient-cyan pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
@@ -1129,7 +1134,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             10. FAQ (6 Clickable Accordion Cards, First Open by Default)
            ================================================================= */}
-        <section id="faq" className="py-16 sm:py-20 scroll-mt-24">
+        <section id="faq" className="py-16 sm:py-20 scroll-mt-24 pcms-defer-section">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-10 space-y-2.5">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D6FE8]">
@@ -1178,7 +1183,7 @@ export const LandingPage: React.FC = () => {
         {/* =================================================================
             11. GRADIENT CTA BANNER
            ================================================================= */}
-        <section className="py-12 sm:py-16">
+        <section className="py-12 sm:py-16 pcms-defer-section">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Cyan-to-Royal-Blue Gradient CTA Banner */}
             <div className="rounded-3xl bg-gradient-to-r from-[#06B6D4] via-[#1D6FE8] to-[#0F2A4A] p-8 sm:p-11 shadow-[0_18px_46px_rgba(29,111,232,0.22)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-white">
@@ -1209,7 +1214,7 @@ export const LandingPage: React.FC = () => {
       {/* ===================================================================
           FOOTER
          =================================================================== */}
-      <footer className="bg-[#0B2039] text-slate-300 py-12 mt-8">
+      <footer className="bg-[#0B2039] text-slate-300 py-12 mt-8 pcms-defer-section">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
             <div className="space-y-3">
@@ -1303,7 +1308,7 @@ export const LandingPage: React.FC = () => {
          =================================================================== */}
       {activeShot && (
         <div
-          className="fixed inset-0 z-50 bg-[#0F2A4A]/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0F2A4A]/75 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="shot-modal-title"
@@ -1342,7 +1347,7 @@ export const LandingPage: React.FC = () => {
          =================================================================== */}
       {policyOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#0F2A4A]/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0F2A4A]/75 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="policy-modal-title"
