@@ -11,11 +11,11 @@ import {
   Clock,
   FileText,
   Globe,
+  HelpCircle,
   LineChart,
   Mail,
   Menu,
   MessageCircle,
-  Play,
   Printer,
   Smartphone,
   Users,
@@ -138,12 +138,12 @@ export const LandingPage: React.FC = () => {
       {/* ===================================================================
           1. FLOATING PILL NAVBAR
          =================================================================== */}
-      <header className="sticky top-3 z-40 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto rounded-full bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_8px_30px_rgba(15,42,74,0.06)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <header className="sticky top-3 z-40 px-3 sm:px-6">
+        <div className="max-w-7xl mx-auto rounded-full bg-white/90 backdrop-blur-md border border-white shadow-[0_8px_30px_rgba(15,42,74,0.06)] px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2.5">
           {/* Brand */}
           <a
             href="#"
-            className="flex items-center gap-2.5 shrink-0 min-w-0"
+            className="flex items-center gap-2 shrink-0 min-w-0"
             aria-label="PhysioCare Management System"
           >
             {!logoError ? (
@@ -162,19 +162,19 @@ export const LandingPage: React.FC = () => {
               <div className="text-sm font-extrabold text-[#0F2A4A] tracking-tight">
                 PhysioCare
               </div>
-              <div className="text-[11px] font-medium text-[#64748B]">
+              <div className="text-[11px] font-medium text-[#64748B] hidden xl:block">
                 {lang === 'bn' ? 'ফিজিওথেরাপি সফটওয়্যার' : 'Physiotherapy Software'}
               </div>
             </div>
           </a>
 
           {/* Center Nav Links */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5" aria-label="Main navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-semibold text-[#172B45] hover:text-[#1D6FE8] transition-colors whitespace-nowrap"
+                className="text-xs xl:text-sm font-semibold text-[#172B45] hover:text-[#1D6FE8] transition-colors whitespace-nowrap"
               >
                 {t(link.label)}
               </a>
@@ -182,7 +182,7 @@ export const LandingPage: React.FC = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div
               className="inline-flex items-center p-0.5 rounded-full bg-[#EAF3FC] border border-[#D7E6F7]"
               role="group"
@@ -191,7 +191,7 @@ export const LandingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
                   lang === 'en'
                     ? 'bg-white text-[#0F2A4A] shadow-sm'
                     : 'text-[#64748B] hover:text-[#0F2A4A]'
@@ -202,7 +202,7 @@ export const LandingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLang('bn')}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
                   lang === 'bn'
                     ? 'bg-white text-[#0F2A4A] shadow-sm'
                     : 'text-[#64748B] hover:text-[#0F2A4A]'
@@ -212,19 +212,53 @@ export const LandingPage: React.FC = () => {
               </button>
             </div>
 
+            {/* Near by Clinic (Coming soon) */}
+            <div
+              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#F6FAFF] border border-[#DFEAF7] text-xs font-semibold text-[#64748B] whitespace-nowrap"
+              aria-disabled="true"
+            >
+              <span className="text-[#0F2A4A]">Near by Clinic</span>
+              <span className="text-[10px] font-bold text-[#1D6FE8] bg-[#EAF3FC] px-1.5 py-0.5 rounded-full">
+                Coming soon
+              </span>
+            </div>
+
+            {/* Order your website (Coming soon) + ? hover tooltip */}
+            <div className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#F6FAFF] border border-[#DFEAF7] text-xs font-semibold text-[#64748B] whitespace-nowrap">
+              <span className="text-[#0F2A4A]">Order your website</span>
+              <span className="text-[10px] font-bold text-[#1D6FE8] bg-[#EAF3FC] px-1.5 py-0.5 rounded-full">
+                Coming soon
+              </span>
+              <div className="relative group inline-flex items-center">
+                <button
+                  type="button"
+                  aria-label="আপনার ক্লিনিক জন্য ওয়েব সাইট বানান"
+                  title="আপনার ক্লিনিক জন্য ওয়েব সাইট বানান"
+                  className="text-[#1D6FE8] hover:text-[#0F2A4A] focus:outline-none grid place-items-center cursor-help"
+                >
+                  <HelpCircle className="w-4 h-4" />
+                </button>
+                <div
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 absolute right-0 top-full mt-2.5 z-50 w-max max-w-[240px] rounded-xl bg-[#0F2A4A] text-white text-xs font-semibold px-3 py-2 shadow-[0_12px_28px_rgba(15,42,74,0.28)] whitespace-normal text-center"
+                >
+                  আপনার ক্লিনিক জন্য ওয়েব সাইট বানান
+                </div>
+              </div>
+            </div>
+
             <a
               href={LOGIN_URL}
-              className="hidden sm:inline-flex items-center px-3 py-1.5 text-sm font-semibold text-[#0F2A4A] hover:text-[#1D6FE8] transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-[#DFEAF7] bg-white hover:bg-[#EAF3FC] text-xs xl:text-sm font-bold text-[#0F2A4A] transition-colors whitespace-nowrap"
             >
-              {lang === 'bn' ? 'লগইন' : 'Login'}
+              Login
             </a>
 
             <a
               href={REGISTER_URL}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0F2A4A] hover:bg-[#173B60] text-white text-xs sm:text-sm font-bold shadow-[0_6px_16px_rgba(15,42,74,0.18)] transition-colors whitespace-nowrap"
+              className="inline-flex items-center px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#0F2A4A] hover:bg-[#173B60] text-white text-xs xl:text-sm font-bold shadow-[0_6px_16px_rgba(15,42,74,0.18)] transition-colors whitespace-nowrap"
             >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{lang === 'bn' ? 'ফ্রি ডেমো' : 'Free Demo'}</span>
+              Signup
             </a>
 
             <button
@@ -232,38 +266,71 @@ export const LandingPage: React.FC = () => {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden w-9 h-9 rounded-full bg-[#EAF3FC] text-[#0F2A4A] grid place-items-center cursor-pointer"
+              className="xl:hidden w-9 h-9 rounded-full bg-[#EAF3FC] text-[#0F2A4A] grid place-items-center cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Nav Dropdown */}
+        {/* Mobile / Tablet Nav Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden max-w-6xl mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#DFEAF7] shadow-xl p-4 flex flex-col gap-1.5">
+          <div className="xl:hidden max-w-7xl mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#DFEAF7] shadow-xl p-4 flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#172B45] hover:bg-[#EAF3FC] hover:text-[#1D6FE8]"
+                className="lg:hidden px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#172B45] hover:bg-[#EAF3FC] hover:text-[#1D6FE8]"
               >
                 {t(link.label)}
               </a>
             ))}
+
+            <div className="px-4 py-2.5 rounded-2xl bg-[#F6FAFF] border border-[#E3EEF9] flex items-center justify-between gap-2 text-sm">
+              <span className="font-semibold text-[#0F2A4A]">Near by Clinic</span>
+              <span className="text-xs font-bold text-[#1D6FE8] bg-[#EAF3FC] px-2.5 py-0.5 rounded-full">
+                Coming soon
+              </span>
+            </div>
+
+            <div className="px-4 py-2.5 rounded-2xl bg-[#F6FAFF] border border-[#E3EEF9] flex items-center justify-between gap-2 text-sm">
+              <div className="flex items-center gap-1.5">
+                <span className="font-semibold text-[#0F2A4A]">Order your website</span>
+                <div className="relative group inline-flex items-center">
+                  <button
+                    type="button"
+                    aria-label="আপনার ক্লিনিক জন্য ওয়েব সাইট বানান"
+                    title="আপনার ক্লিনিক জন্য ওয়েব সাইট বানান"
+                    className="text-[#1D6FE8] grid place-items-center cursor-help"
+                  >
+                    <HelpCircle className="w-4 h-4" />
+                  </button>
+                  <div
+                    role="tooltip"
+                    className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 absolute left-0 top-full mt-2 z-50 w-max max-w-[220px] rounded-xl bg-[#0F2A4A] text-white text-xs font-semibold px-3 py-2 shadow-lg whitespace-normal"
+                  >
+                    আপনার ক্লিনিক জন্য ওয়েব সাইট বানান
+                  </div>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-[#1D6FE8] bg-[#EAF3FC] px-2.5 py-0.5 rounded-full">
+                Coming soon
+              </span>
+            </div>
+
             <div className="pt-2 mt-1 border-t border-[#DFEAF7] flex items-center gap-2">
               <a
                 href={LOGIN_URL}
                 className="flex-1 text-center px-4 py-2.5 rounded-2xl border border-[#DFEAF7] text-sm font-bold text-[#0F2A4A]"
               >
-                {lang === 'bn' ? 'লগইন' : 'Login'}
+                Login
               </a>
               <a
                 href={REGISTER_URL}
-                className="flex-1 text-center px-4 py-2.5 rounded-2xl bg-[#1D6FE8] text-sm font-bold text-white"
+                className="flex-1 text-center px-4 py-2.5 rounded-2xl bg-[#0F2A4A] text-sm font-bold text-white"
               >
-                {lang === 'bn' ? 'সাইন আপ' : 'Sign up'}
+                Signup
               </a>
             </div>
           </div>
